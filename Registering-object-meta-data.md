@@ -7,5 +7,4 @@ There are a few subtleties to keep in mind regarding the formatting of values wh
 
 `["alias1", "alias2"]`
 
-But you are also permitted to enter just
-`alias1, alias2`
+But you are also permitted to enter just ```alias1, alias2```

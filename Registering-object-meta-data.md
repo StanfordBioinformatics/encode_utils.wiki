@@ -1,0 +1,4 @@
+Registering meta-data encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, for example. This repository contains two tools for registering objects handling meta-data. The first is a more user-friendly route that entails filling out an Excel sheet. The second is client that you programatically access. Lets call these methods Excel and Client, respectively. 
+
+### Method 1: The Excel method
+It's simple - you fill out a tab-delimited file (I recommend using Excel) and then use the script [register_meta.py](https://github.com/StanfordBioinformatics/encode_utils/blob/master/MetaDataRegistration/register_meta.py). 

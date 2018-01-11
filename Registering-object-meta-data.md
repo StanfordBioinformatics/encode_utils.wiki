@@ -16,4 +16,7 @@ Things are a bit more complex if you have an JSON object as a value, or an array
 | name     | string |
 | location | enum: "C-terminal","internal", "N-terminal", "other", "unknown"|
 
-                     
+Let's say that you have two tags, one named "tag1" that is N-terminal, and the other named "tag2" that is C-terminal". You can enter this in your spreadsheet in the *introduced_tags* column as an array of JSON objects as follows:
+
+```
+[ {"name": "tag1", "location": "N-terminal"}, {"name": "tag2", "location": "C-terminal"} ]

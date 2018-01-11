@@ -14,6 +14,7 @@ Things are a bit more complex if you have an JSON object as a value, or an array
 | Field    | Value  |
 |----------|--------|
 | name     | string |
-| location | enum (one of "C-terminal","internal"|
+| location | enum 
+|          | "C-terminal","internal"|
 
                      

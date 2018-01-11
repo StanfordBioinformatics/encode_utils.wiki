@@ -11,4 +11,9 @@ But you are also permitted to enter just `alias1, alias2`, or even `"alias1", "a
 
 Things are a bit more complex if you have an JSON object as a value, or an array of objects. For example, take a look at the "introduced_tags" field in the [genetic_modifications](https://www.encodeproject.org/profiles/genetic_modification.json) profile. This is an array field whose individual items are JSON objects. A JSON object is a collection of keys and values, comparable to a dictionary in Python or a hash in Ruby and Perl. Because objects are difficult to serialize into a simpler structure for the purpose of this script, you must enter objects in valid JSON format. Let's take a look at an example where you are registering a *genetic_modification* and you have two *introduced_tags* you want to specify. The value of the *introduced_tags* key is an array of objects, where each object has the following fields:
     
-1. name
+| Field    | Value  |
+|----------|--------|
+| name     | string |
+| location | enum (one of "C-terminal","internal"|
+
+                     

@@ -21,4 +21,4 @@ Let's say that you have two tags, one named "tag1" that is N-terminal, and the o
 ```
 [ {"name": "tag1", "location": "N-terminal"}, {"name": "tag2", "location": "C-terminal"} ]
 ```
-You can drop the array literal - "[", and "]" bookends - if you prefer, but everything else here should be valid JSON. 
+You can drop the array literal - "[", and "]" bookends - if you prefer, but everything else here must be valid JSON. 

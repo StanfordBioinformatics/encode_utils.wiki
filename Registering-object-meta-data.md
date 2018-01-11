@@ -24,3 +24,4 @@ Let's say that you have two tags, one named "tag1" that is N-terminal, and the o
 You can drop the array literal - "[", and "]" bookends - if you prefer, but everything else here must be valid JSON. 
 
 ### Method 2: Client Library
+Documentation pending. 

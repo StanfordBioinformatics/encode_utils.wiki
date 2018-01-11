@@ -15,6 +15,6 @@ Things are a bit more complex if you have an JSON object as a value, or an array
 |----------|--------|
 | name     | string |
 | location | enum 
-|          | "C-terminal","internal"|
+             "C-terminal","internal"|
 
                      

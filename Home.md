@@ -1,3 +1,4 @@
+### Summary
 Registering meta-data encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, for example. This repository contains two tools for registering object meta-data. The first is a more user-friendly route that entails filling out an Excel sheet. The second is client library that you programatically access. Lets call these methods Excel and Client, respectively.
 
 ### Installation

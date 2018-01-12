@@ -2,7 +2,7 @@
 Registering meta-data encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, for example. This repository contains two tools for registering object meta-data. The first is a more user-friendly route that entails filling out an Excel sheet. The second is client library that you programatically access. Lets call these methods Excel and Client, respectively.
 
 ### Installation
-See the [[Installation|Installation]] wiki page.
+See the [[Installation|installation-and-configuration]] wiki page.
 
 ### Method 1: Excel
 It's simple - you fill out a tab-delimited file (I recommend using Excel) and then use the script [register_meta.py](https://github.com/StanfordBioinformatics/encode_utils/blob/master/MetaDataRegistration/register_meta.py). You don't use Excel directly with this script, instead you need to export the Excel sheet to a tab-delimited file, and use this as the script's input file. The tab-delimited file must have a header line in the first row, and the field names must match exactly to the corresponding names in the appropriate schema on the ENCODE Portal. For example, if you are registering new biosamples, then you can use field names that appear in the JSON profile/schema at https://www.encodeproject.org/profiles/biosample.json. 

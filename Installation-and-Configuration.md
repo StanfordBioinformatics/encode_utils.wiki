@@ -1,3 +1,6 @@
+### Dependencies 
+The only dependency for using this package is Python3 - you must have "python3" in your environment that elicits some some version of Python3. 
+
 ### Installation
 1. Create a folder called encode_utils in a location where you will store the different releases.
 2. Download the latest [release](https://github.com/StanfordBioinformatics/encode_utils/releases/latest) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path /prefix-path/encode_utils-1.0.0, where prefix-path is folder path you chose to contain the release. To make the following steps easier, create the following variable:

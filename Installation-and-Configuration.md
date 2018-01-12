@@ -1,5 +1,5 @@
 ### Dependencies 
-The only dependency for using this package is Python3 - you must have "python3" in your environment that elicits some some version of Python3. 
+Python3
 
 ### Installation
 1. Create a folder called encode_utils in a location where you will store releases of this tool.

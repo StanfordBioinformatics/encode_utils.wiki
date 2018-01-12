@@ -7,12 +7,12 @@
    ```
 
 2. Update your PYTHONPATH environment variable as follows:
-```
-export PYTHONPATH=${EU_RELEASE}:${PYTHONPATH}
-```
+   ```
+   export PYTHONPATH=${EU_RELEASE}:${PYTHONPATH}
+   ```
 3. Update your PATH environment variable as follows:
-```
-export PATH=${EU_RELEASE}/MetaDataRegistration:${PATH}
-export PATH=${EU_RELEASE}/scripts:${PATH}
-```
+   ```
+   export PATH=${EU_RELEASE}/MetaDataRegistration:${PATH}
+   export PATH=${EU_RELEASE}/scripts:${PATH}
+   ```
 

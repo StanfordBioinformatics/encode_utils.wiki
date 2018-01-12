@@ -19,5 +19,6 @@
 ### Configuration
 You must have API keys as an ENCODE submitter; if you haven't any yet, please check with your DCC Data Wrangler. 
 
-This software expects to find a file called `dcc_submitters.json` in the $EU_RELEASE directory. In this file, you'll specify your DCC username, as well as your API keys.   
+This software needs your ENCODE DCC api key and secret key in order to POST and PATCH objects to the ENCODE Portal. They must be supplied via the environment variables `DCC_API_KEY` and `DCC_SECRET_KEY`.
+
 

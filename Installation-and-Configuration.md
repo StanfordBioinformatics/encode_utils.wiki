@@ -7,10 +7,10 @@ The only dependency for using this package is Python3 - you must have "python3" 
 
 ### Setup
 You'll need to update your PATH and PYTHONPATH environment variables. First, create the following variable to make the following steps easier: 
-   ```
-   EU_RELEASE=/prefix-path/encode_utils-1.0.0
+```
+EU_RELEASE=/prefix-path/encode_utils-1.0.0
 
-   ```
+```
 
 1. Update your PYTHONPATH environment variable as follows:
    ```

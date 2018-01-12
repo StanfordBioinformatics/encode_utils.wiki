@@ -3,8 +3,10 @@ The only dependency for using this package is Python3 - you must have "python3" 
 
 ### Installation
 1. Create a folder called encode_utils in a location where you will store the different releases.
-2. Download the latest [release](https://github.com/StanfordBioinformatics/encode_utils/releases/latest) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. To make the following steps easier, create the following variable:
+2. Download the latest [release](https://github.com/StanfordBioinformatics/encode_utils/releases/latest) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
 
+### Setup
+You'll need to update your PATH and PYTHONPATH environment variables. First, create the following variable to make the following steps easier: 
    ```
    EU_RELEASE=/prefix-path/encode_utils-1.0.0
 
@@ -19,6 +21,8 @@ The only dependency for using this package is Python3 - you must have "python3" 
    export PATH=${EU_RELEASE}/encode_utils/MetaDataRegistration:${PATH}
    export PATH=${EU_RELEASE}/encode_utils/scripts:${PATH}
    ```
+If you use environment modules on your system, you could wrap these commands in such a module. 
+
 ### Configuration
 You must have API keys as an ENCODE submitter; if you haven't any yet, please check with your DCC Data Wrangler. 
 

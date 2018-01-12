@@ -12,11 +12,11 @@ You'll need to update your PATH and PYTHONPATH environment variables. First, cre
 
    ```
 
-2. Update your PYTHONPATH environment variable as follows:
+1. Update your PYTHONPATH environment variable as follows:
    ```
    export PYTHONPATH=${EU_RELEASE}:${PYTHONPATH}
    ```
-3. Update your PATH environment variable as follows:
+2. Update your PATH environment variable as follows:
    ```
    export PATH=${EU_RELEASE}/encode_utils/MetaDataRegistration:${PATH}
    export PATH=${EU_RELEASE}/encode_utils/scripts:${PATH}

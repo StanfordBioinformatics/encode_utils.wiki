@@ -24,7 +24,7 @@ EU_RELEASE=/prefix-path/encode_utils-1.0.0
 If you use environment modules on your system, you could wrap these commands in such a module. 
 
 ### Configuration
-You must have API keys as an ENCODE submitter; if you haven't any yet, please check with your DCC Data Wrangler. 
+You must have API keys as an ENCODE submitter; if you haven't any yet, please check with your DCC data wrangler. 
 
 This software needs your ENCODE DCC api key and secret key in order to POST and PATCH objects to the ENCODE Portal. They must be supplied via the environment variables `DCC_API_KEY` and `DCC_SECRET_KEY`.
 

@@ -18,7 +18,7 @@ or
 ```
 pip install --user https://github.com/StanfordBioinformatics/encode_utils/releases/latest
 ```
-The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation; you knew that pip would do this, without warning you, right? 
+The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right? 
 
 #### Manual Install
 1. Create a folder called encode_utils in a location where you will store releases of this tool.

@@ -8,7 +8,7 @@ This software needs your ENCODE DCC api key and secret key in order to POST and 
 
 ### Installation
 
-You can use pip, or do it manually. 
+You can use pip, do it manually, or use [VirtualEnv](https://virtualenv.pypa.io/en/stable/). 
 
 #### pip
 ```

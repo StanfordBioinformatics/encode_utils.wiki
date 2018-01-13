@@ -1,5 +1,5 @@
 ### Dependencies 
-Python 3X.
+Python 3X (2.7.9+ will also be fine). 
 
 ### Installation
 1. Create a folder called encode_utils in a location where you will store releases of this tool.

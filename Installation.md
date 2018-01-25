@@ -39,4 +39,7 @@ EU_RELEASE=/prefix-path/encode_utils-1.0.0
    ```
 If you use environment modules on your system, you could wrap these commands in such a module. 
 
+### Configuration
+See the [[configuration|configuration]] wiki page. 
+
 

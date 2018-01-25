@@ -1,13 +1,13 @@
 ### Summary
 Registering meta-data with the [ENCODE Portal](https://www.encodeproject.org/) encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, and so forth.  This repository contains a Python client API and a companion tool for registering object metadata, as well as some handy scripts.  The companion tool is a more user-friendly route to submitting objects that basically entails filling out an Excel sheet. 
 
+### Installation and Configuration
+See installation details [[here|installation]].  Once you have this installed, be sure to see the [[configuration|configuration]] page in order to properly set up a few expected environment variables.
+
 #### Client API
 Incorporate the API into your own submission clients.  For example, you may have your own LIMS and need to write client software to package objects up and submit them to the ENCODE Portal.  Your client software can then incorporate this API to handle the aspects of communication with the ENCODE Portal - you just need to take care of properly packaging up your objects to be submitted into appropriate JSON structures. 
 
 See official API documentation on [[Read The Docs|http://encode-utils.readthedocs.io/en/latest/index.html]].
-
-### Installation and Configuration
-See installation details [[here|installation]].  Once you have this installed, be sure to see the [[configuration|configuration]] page in order to properly set up a few expected environment variables.
 
 ### Companion Registration Tool
 It's simple - you fill out a tab-delimited file (I recommend using Excel) and then use the script [[register.py|https://github.com/StanfordBioinformatics/encode_utils/blob/master/MetaDataRegistration/register.py]].  You don't use Excel directly with this script, instead you need to export the Excel sheet to a tab-delimited file, and use this as the script's input file.  The tab-delimited file must have a header line in the first row, and the field names must match exactly to the corresponding names in the appropriate schema on the ENCODE Portal.  For example, if you are registering new biosamples, then you use field names that appear in the [[biosmaple JSON schema|https://www.encodeproject.org/profiles/biosample.json]]. 

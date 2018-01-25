@@ -7,7 +7,7 @@ Incorporate the API into your own submission clients. For example, you may have 
 See official API documentation on [[Read The Docs|http://encode-utils.readthedocs.io/en/latest/index.html]].
 
 ### Installation and Configuration
-See installation details [[here|installation]]. Once you have this installed, be sure to see the [[configuration|configuration]] page in order to properly set up a few expected environment variables.
+See installation details [[here|installation]].  Once you have this installed, be sure to see the [[configuration|configuration]] page in order to properly set up a few expected environment variables.
 
 ### Method 1: Excel
 It's simple - you fill out a tab-delimited file (I recommend using Excel) and then use the script [register_meta.py](https://github.com/StanfordBioinformatics/encode_utils/blob/master/MetaDataRegistration/register_meta.py). You don't use Excel directly with this script, instead you need to export the Excel sheet to a tab-delimited file, and use this as the script's input file. The tab-delimited file must have a header line in the first row, and the field names must match exactly to the corresponding names in the appropriate schema on the ENCODE Portal. For example, if you are registering new biosamples, then you can use field names that appear in the JSON profile/schema at https://www.encodeproject.org/profiles/biosample.json. 

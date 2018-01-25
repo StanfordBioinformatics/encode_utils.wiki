@@ -1,10 +1,10 @@
 ### Summary
-Registering meta-data with the [ENCODE Portal](https://www.encodeproject.org/) encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, and so forth.  This repository contains a Python client API and a companion tool for registering object metadata, as well as some handy scripts.  The companion tool is a more user-friendly route to submitting objects that basically entails filling out an Excel sheet. 
+Registering meta-data with the [ENCODE Portal](https://www.encodeproject.org/) encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, and so forth.  This repository contains a Python API client and a companion tool for registering object metadata, as well as some handy scripts.  The companion tool is a more user-friendly route to submitting objects that basically entails filling out an Excel sheet. 
 
 ### Installation and Configuration
 See installation details [[here|installation]].  Once you have this installed, be sure to see the [[configuration|configuration]] page in order to properly set up a few expected environment variables.
 
-### Client API
+### API Client
 Incorporate the API into your own submission clients.  For example, you may have your own LIMS and need to write client software to package objects up and submit them to the ENCODE Portal.  Your client software can then incorporate this API to handle the aspects of communication with the ENCODE Portal - you just need to take care of properly packaging up your objects to be submitted into appropriate JSON structures. 
 
 See official API documentation on [[Read The Docs|http://encode-utils.readthedocs.io/en/latest/index.html]].

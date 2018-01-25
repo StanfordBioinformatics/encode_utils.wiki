@@ -1,5 +1,5 @@
 ### Summary
-Registering meta-data with the ENCODE Portal encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, and so forth. This repository contains a client API and a companion tool for registering object metadata, as well as some handy scripts. 
+Registering meta-data with the (ENCODE Portal)[https://www.encodeproject.org/] encompases both creating new objects and updating existing objects, such as libraries, biosamples, experiments, and so forth. This repository contains a client API and a companion tool for registering object metadata, as well as some handy scripts. 
 
 Incorporate the API into your own submission clients. For example, you may have your own LIMS and need to write client software to package objects up and submit them to the ENCODE Portal.  Your client software can then incorporate this API to handle the aspects of communication with the ENCODE Portal - you just need to take care of properly packaging up your objects to be submitted into appropriate JSON structures. 
 

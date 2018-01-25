@@ -5,8 +5,8 @@ Registering meta-data with the [ENCODE Portal](https://www.encodeproject.org/) e
 Incorporate the API into your own submission clients. For example, you may have your own LIMS and need to write client software to package objects up and submit them to the ENCODE Portal.  Your client software can then incorporate this API to handle the aspects of communication with the ENCODE Portal - you just need to take care of properly packaging up your objects to be submitted into appropriate JSON structures. 
 
 ### Installation and Configuration
-1. [[Installation|installation-and-configuration]]
-2. [[Configuration:configuration]]
+1. [[Installation|installation]]
+2. [[Configuration|configuration]]
 
 ### Method 1: Excel
 It's simple - you fill out a tab-delimited file (I recommend using Excel) and then use the script [register_meta.py](https://github.com/StanfordBioinformatics/encode_utils/blob/master/MetaDataRegistration/register_meta.py). You don't use Excel directly with this script, instead you need to export the Excel sheet to a tab-delimited file, and use this as the script's input file. The tab-delimited file must have a header line in the first row, and the field names must match exactly to the corresponding names in the appropriate schema on the ENCODE Portal. For example, if you are registering new biosamples, then you can use field names that appear in the JSON profile/schema at https://www.encodeproject.org/profiles/biosample.json. 

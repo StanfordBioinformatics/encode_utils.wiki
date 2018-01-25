@@ -4,6 +4,8 @@ Registering meta-data with the [ENCODE Portal](https://www.encodeproject.org/) e
 #### Client API
 Incorporate the API into your own submission clients. For example, you may have your own LIMS and need to write client software to package objects up and submit them to the ENCODE Portal.  Your client software can then incorporate this API to handle the aspects of communication with the ENCODE Portal - you just need to take care of properly packaging up your objects to be submitted into appropriate JSON structures. 
 
+See official API documentation on [[Read The Docs|http://encode-utils.readthedocs.io/en/latest/index.html]].
+
 ### Installation and Configuration
 See installation details [[here|installation]]. Once you have this installed, be sure to see the [[configuration|configuration]] page in order to properly set up a few expected environment variables.
 

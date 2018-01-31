@@ -2,7 +2,6 @@
 Python 3X with the following packages installed:
 1. urllib
 2. requests
-3. aws
 4. awscli
 
 ### Installation

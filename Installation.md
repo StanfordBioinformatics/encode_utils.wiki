@@ -1,6 +1,6 @@
 ### Dependencies 
 Python 3X with the following packages installed:
-1. urllib
+1. urllib3
 2. requests
 3. awscli
 

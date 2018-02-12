@@ -8,8 +8,7 @@ Python 3.3 or greater with the following packages installed:
 
 ## Installation
 
-You can use pip3, do a manual install, or use [VirtualEnv](https://virtualenv.pypa.io/en/stable/) + pip. I'll discuss the first two methods below. If you read on up VirtualEnv, you'll know how to install this package with pip in a virtual environment. 
-
+Use one of the pip3 methods below. Alternatively, you can follow the instructions for a manual installation if that is preferred, i.e. if you are using [[environment modules|https://modules.readthedocs.io/en/stable/index.html]]
 ### pip3
 
 #### Central installation

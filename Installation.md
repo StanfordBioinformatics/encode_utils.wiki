@@ -8,17 +8,22 @@ Python 3.3 or greater with the following packages installed:
 
 ### Installation
 
-You can use pip, do a manual install, or use [VirtualEnv](https://virtualenv.pypa.io/en/stable/) + pip. I'll discuss the first two methods below. If you read on up VirtualEnv, you'll know how to install this package with pip in a virtual environment. 
+You can use pip3, do a manual install, or use [VirtualEnv](https://virtualenv.pypa.io/en/stable/) + pip. I'll discuss the first two methods below. If you read on up VirtualEnv, you'll know how to install this package with pip in a virtual environment. 
 
 #### pip
 ```
-pip install https://github.com/StanfordBioinformatics/encode_utils/releases/latest
+pip3 install https://github.com/StanfordBioinformatics/encode_utils/releases/latest
 ```
 or
 ```
-pip install --user https://github.com/StanfordBioinformatics/encode_utils/releases/latest
+pip3 install --user https://github.com/StanfordBioinformatics/encode_utils/releases/latest
 ```
 The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right? 
+
+##### Upgrade
+```
+pip3 install -U https://github.com/StanfordBioinformatics/encode_utils/releases/latest
+```
 
 #### Manual Install
 1. Create a folder called encode_utils in a location where you will store releases of this tool.

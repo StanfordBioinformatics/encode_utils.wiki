@@ -23,7 +23,7 @@ pip3 install --user https://github.com/StanfordBioinformatics/encode_utils/relea
 The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right?
 
 #### virtualenv with pip3 
-See the [[virtualenv docs|https://virtualenv.pypa.io/en/stable/userguide/]] for how to setup your virtual environment (very simple), then use pip3 as described above.
+See the [[virtualenv docs|https://virtualenv.pypa.io/en/stable/userguide/]] for how to setup your virtual environment (very simple), then use pip3 as described above. This is the most secure of the outlined methods for isolating your Python environment for use with this package (and any given package for that matter). 
 
 #### Upgrade
 ```

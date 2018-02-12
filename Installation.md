@@ -8,7 +8,7 @@ Python 3.3 or greater with the following packages installed:
 
 ## Installation
 
-Use one of the pip3 methods below. Alternatively, you can follow the instructions for a manual installation if that is preferred, i.e. if you are using [[environment modules|https://modules.readthedocs.io/en/stable/index.html]]
+Use one of the pip3 methods below. Alternatively, you can follow the instructions for a manual installation if that is preferred, i.e. if you want to use this through an [[environment modules|https://modules.readthedocs.io/en/stable/index.html]]
 ### pip3
 
 #### Central installation

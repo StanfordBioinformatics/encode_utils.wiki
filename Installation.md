@@ -1,5 +1,5 @@
 ### Dependencies 
-Python 3X with the following packages installed:
+Python 3.3 or greater with the following packages installed:
 1. awscli
 2. json
 3. requests

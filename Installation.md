@@ -10,7 +10,7 @@ Python 3.3 or greater with the following packages installed:
 
 You can use pip3, do a manual install, or use [VirtualEnv](https://virtualenv.pypa.io/en/stable/) + pip. I'll discuss the first two methods below. If you read on up VirtualEnv, you'll know how to install this package with pip in a virtual environment. 
 
-### pip
+### pip3
 
 #### Central installation
 ```
@@ -20,7 +20,10 @@ pip3 install https://github.com/StanfordBioinformatics/encode_utils/releases/lat
 ```
 pip3 install --user https://github.com/StanfordBioinformatics/encode_utils/releases/latest
 ```
-The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right? 
+The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right?
+
+#### virtualenv with pip3 
+See the [[virtualenv docs|https://virtualenv.pypa.io/en/stable/userguide/]] for how to setup your virtual environment (very simple), then use pip3 as described above.
 
 #### Upgrade
 ```

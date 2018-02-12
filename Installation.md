@@ -1,4 +1,4 @@
-### Dependencies 
+## Dependencies 
 Python 3.3 or greater with the following packages installed:
 1. awscli
 2. json
@@ -6,11 +6,11 @@ Python 3.3 or greater with the following packages installed:
 4. urllib3
 
 
-### Installation
+## Installation
 
 You can use pip3, do a manual install, or use [VirtualEnv](https://virtualenv.pypa.io/en/stable/) + pip. I'll discuss the first two methods below. If you read on up VirtualEnv, you'll know how to install this package with pip in a virtual environment. 
 
-#### pip
+### pip
 ```
 pip3 install https://github.com/StanfordBioinformatics/encode_utils/releases/latest
 ```
@@ -20,16 +20,16 @@ pip3 install --user https://github.com/StanfordBioinformatics/encode_utils/relea
 ```
 The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right? 
 
-##### Upgrade
+#### Upgrade
 ```
 pip3 install -U https://github.com/StanfordBioinformatics/encode_utils/releases/latest
 ```
 
-#### Manual Install
+### Manual Install
 1. Create a folder called encode_utils in a location where you will store releases of this tool.
 2. Download the latest [release](https://github.com/StanfordBioinformatics/encode_utils/releases/latest) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
 
-##### Setup
+#### Setup
 You'll need to update your PATH and PYTHONPATH environment variables. First, create the following variable to make the following steps easier: 
 ```
 EU_RELEASE=/prefix-path/encode_utils-1.0.0
@@ -47,7 +47,7 @@ EU_RELEASE=/prefix-path/encode_utils-1.0.0
    ```
 If you use environment modules on your system, you could wrap these commands in such a module. 
 
-### Configuration
+## Configuration
 See the [[configuration|configuration]] wiki page. 
 
 

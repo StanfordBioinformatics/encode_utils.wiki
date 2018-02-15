@@ -14,11 +14,11 @@ Use one of the pip3 methods below. Alternatively, you can follow the instruction
 
 #### Central installation
 ```
-pip3 install https://github.com/StanfordBioinformatics/encode_utils/releases/latest
+pip3 install $release
 ```
 #### User installation
 ```
-pip3 install --user https://github.com/StanfordBioinformatics/encode_utils/releases/latest
+pip3 install --user $release
 ```
 The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right?
 
@@ -27,12 +27,12 @@ See the [[virtualenv docs|https://virtualenv.pypa.io/en/stable/userguide/]] for 
 
 #### Upgrade
 ```
-pip3 install -U https://github.com/StanfordBioinformatics/encode_utils/releases/latest
+pip3 install -U $release
 ```
 
 ### Manual Install
 1. Create a folder called encode_utils in a location where you will store releases of this tool.
-2. Download the latest [release](https://github.com/StanfordBioinformatics/encode_utils/releases/latest) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
+2. Download the latest release into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
 
 #### Setup
 You'll need to update your PATH and PYTHONPATH environment variables. First, create the following variable to make the following steps easier: 

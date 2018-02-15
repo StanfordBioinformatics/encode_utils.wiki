@@ -7,6 +7,7 @@ Python 3.3 or greater with the following packages installed:
 
 
 ## Installation
+Copy the link of the zip or tarball of the [[latest release:https://github.com/StanfordBioinformatics/encode_utils/releases]]. Let's store this in a variable for the purpose of this documentation and call it `$release`.
 
 Use one of the pip3 methods below. Alternatively, you can follow the instructions for a manual installation if that is preferred, i.e. if you want to use this through an [[environment module|https://modules.readthedocs.io/en/stable/index.html]]
 ### pip3

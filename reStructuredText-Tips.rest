@@ -1,5 +1,6 @@
 
-1. Linking to a method in the same file
+Linking to a method in the same file
+------------------------------------
 
 In your Python doc string, you can link to a method named `after_submit_hooks` as follows:
  

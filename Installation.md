@@ -2,8 +2,9 @@
 Python 3.3 or greater with the following packages installed:
 1. awscli
 2. json
-3. requests
-4. urllib3
+3. jsonschema
+4. requests
+5. urllib3
 
 
 ## Installation

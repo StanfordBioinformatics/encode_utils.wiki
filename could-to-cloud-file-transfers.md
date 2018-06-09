@@ -1,5 +1,5 @@
 ## S3 to S3
-The source bucket needs to have a bucket policy that grants the destination AWS account ID GET privileges on source objects.  The bucket policy will need to know the AWS Account ID of the destination account.
+The source bucket needs to have a bucket policy that grants the destination AWS account GET privileges on source objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account.
 
 The bucket policy to add to the source bucket looks like this:
 
@@ -22,7 +22,9 @@ The bucket policy to add to the source bucket looks like this:
 }
 ```
 
+You'll want to replace the series of twos with the account ID that the DCC specifies for their buckets. 
 See this [[AWS documentation:https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
 
 ## GCP to S3
-https://cloud.google.com/storage/docs/interoperability
+
+See this [[GCP documentation|https://cloud.google.com/storage/docs/interoperability]] for more details. 

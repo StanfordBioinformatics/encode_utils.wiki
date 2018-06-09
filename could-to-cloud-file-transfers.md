@@ -23,7 +23,7 @@ The bucket policy to add to the source bucket looks like this:
 ```
 
 You'll want to replace the series of twos with the account ID that the DCC specifies for their buckets. 
-See this [[AWS documentation:https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
+See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
 
 ## GCP to S3
 

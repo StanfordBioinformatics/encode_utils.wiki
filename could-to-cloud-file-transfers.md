@@ -31,6 +31,10 @@ See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-cen
 
 ## GCP to S3
 
-You must have gsutil installed and configured with your credentials. That's it!  
+You must have gsutil installed and configured with your credentials. That's it!
 
-Note: according to the[[GCP documentation|https://cloud.google.com/storage/docs/interoperability]], the .boto configuration file for gsutil needs to be updated with the AWS credentials in order to be able to use gsutil to copy from GCP to S3, but that documentation isn't good nor is it thorough. I have found that setting the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables alone works (imitating how things are done with the AWS CLC. You can even use your standard AWS config file instead at ``~/.aws/credentials`` and that'll work as well. 
+### Tips on configuring gsutil
+I recommend installing gsutil as part of the Google Cloud SDK. You can instead install it as a stand-alone tool, but they way you set up credentials is different and I find it easier with the former. 
+[[GCP documentation|https://cloud.google.com/storage/docs/interoperability]]
+
+Note: according to the [[GCP documentation|https://cloud.google.com/storage/docs/gsutil/commands/config]], the .boto configuration file for gsutil can be updated with the AWS credentials in order to be able to use gsutil to copy from GCP to S3.  But a better (seemingly undocumented) way I have found is that setting the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables also work (imitating how things are done with the AWS CLC. You can even use your standard AWS config file instead at ``~/.aws/credentials`` and that'll work as well. Since encode_utils already sets the AWS environment variables, you don't have to worry about the AWS side of things. 

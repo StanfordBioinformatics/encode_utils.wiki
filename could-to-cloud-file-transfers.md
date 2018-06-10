@@ -1,6 +1,6 @@
 # Index
-1. [S3 to S3](s3-to-s3)
-2. [GCP to S3](gcp-to-s3)
+1. [S3 to S3](#s3-to-s3)
+2. [GCP to S3](#gcp-to-s3)
 
 ## S3 to S3
 The source bucket needs to have a bucket policy that grants the destination AWS account GET privileges on source objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account.

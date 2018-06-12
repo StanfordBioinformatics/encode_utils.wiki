@@ -52,7 +52,7 @@ So, how to delegate permissions from account to IAM to federated user?  First, a
 }
 ```
 
-Her's how to create that group policy:
+Here's how to create that group policy:
 1.  In the AWS Console, navigate to your group of interest
 2.  Click on the "Create Group Policy" blue button 
 3.  Select "Custom Policy"

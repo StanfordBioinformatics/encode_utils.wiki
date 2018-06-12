@@ -57,7 +57,8 @@ Here's how to create that group policy:
 2.  Click on the "Create Group Policy" blue button 
 3.  Select "Custom Policy"
 4.  Click on "Select"
-5.  Copy and paste in the above policy. 
+5.  Copy and paste in the above policy.
+6.  Give it a meaningful name (in my test case, I called it myGetFederationToken).  
 
 The Amazon Resource Name (ARN) of the policy (in my test case it's arn:aws:iam::167194893449:policy/myGetFederationToken) will need to be noted down for later use. 
 

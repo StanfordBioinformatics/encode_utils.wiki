@@ -55,7 +55,7 @@ So, how to delegate permissions from account to IAM to federated user?  First, a
 }
 ```
 
-The DCC will need to create this as a custom policy that can be attached later to the group of interest. Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the temporary user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  Below is an example of creating a federated user in the AWS SDK for Python client (boto3):
+The DCC will need to create this as a custom policy that can be attached later to the group of interest. Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the temporary user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  Below is an example of creating a federated user in the AWS SDK for Python client (boto3). The IAM user must use their own credentials when running the code:
 
 ```python
 >>> import boto3
@@ -78,6 +78,8 @@ The DCC will need to create this as a custom policy that can be attached later t
     "Arn": "arn:aws:sts::167194893449:federated-user/test-fed"
 }
 ```
+
+See the nice [[get_federation_token|https://boto3.readthedocs.io/en/latest/reference/services/sts.html?highlight=getfederationtoken#STS.Client.get_federation_token]] API documentation for details on this method call. 
 See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
 
 ## GCP to S3

@@ -66,7 +66,7 @@ The Amazon Resource Name (ARN) of the policy (in my test case it's arn:aws:iam::
 
 Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  
 
-In boto3 - the AWS SDK for Python - federated users are created when an IAM user (using its own credentials) makes a call to a method named ``get_federation_token``, which you'll see in action momentarily. Before an IAM user can make such a call, however, the IAM user will need to be specifically granted that privilege.  The destination account will need to attach another custom group policy called myGetFederationTokan with the following contents:
+In boto3 - the AWS SDK for Python - federated users are created when an IAM user (using its own credentials) makes a call to a method named ``get_federation_token``, which you'll see in action momentarily. Before an IAM user can make such a call, however, the IAM user will need to be specifically granted that privilege.  The destination account will need to attach another custom group policy to the fed-makers group, call it myGetFederationToken, with the following contents:
 
 ```
 {

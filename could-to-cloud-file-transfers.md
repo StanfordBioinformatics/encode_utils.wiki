@@ -66,7 +66,7 @@ Now, when an IAM user from that group needs to make a federated user, it must al
 ```python
 >>> import boto3
 >>> client = boto3.client('sts') #sts means Storage Token Service
->>> res = client.get_federation_token() 
+>>> res = client.get_federation_token(Name="test-fed") 
 >>> print(list(res.keys()))
 ['Credentials', 'FederatedUser', 'PackedPolicySize']
  

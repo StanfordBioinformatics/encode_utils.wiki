@@ -37,7 +37,7 @@ You may be wondering, why give access to the DCC account rather than a particula
  
 Before an regular, non-admin IAM user of the of the DCC account can access your bucket, however, an admin IAM user of that account must delegate its new powers to one or more of the non-admin IAM users - specifically, the IAM user(s) that is responsible for creating the federated users.  Then, that IAM user can delegate that same authority it received to the federated users it creates. 
 
-So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a policy to the IAM user that ends up creating federated users.  This policy should give that user permission to fetch objects from your bucket (just like you gave this permission to the DCC account at the beginning).  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached, and that's what will be demonstrated going forwards.  That group policy would look something like this:
+So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a policy to the IAM user that ends up creating federated users.  This policy should give that user permission to fetch objects from your bucket (just like you gave this permission to the DCC account at the beginning).  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached, and that's what will be demonstrated going forwards.  Let's pretend that this group is named fed-makers - appropriately named to signify that users in this group are primarily destined for creating federated users.  The group policy to attach to this group that gives users within access to your bucket would look something like this:
 ```
 {
     "Version": "2012-10-17",
@@ -117,7 +117,7 @@ The creates a federated user, but since a policy wasn't sent in the request, tha
 >>> res = client.get_federation_token(Policy=json.dumps(policy_doc))  
 ```
 
-But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetGroupPolicy`` on the specified policy (resource).  To fix this, attach the following policy to your group and name it, say, myGetGroupPolicy, to allow all users in the group to perform this action on all policies in the account:
+But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetGroupPolicy`` on the specified policy (resource).  To fix this, attach the following policy to the fed-makers group and name it, say, myGetGroupPolicy, to allow all users in the group to perform this action on all policies in the account:
 
 ```
 {

@@ -38,15 +38,17 @@ You may be wondering, why give access to the DCC account rather than a particula
 Before a user of the of the DCC account can access your bucket, however, an admin user of that account must delegate its new powers to one or more of its non-admin IAM users - specifically, the IAM user(s) that is responsible for creating the federated users.  Then, that IAM user can delegate that same authority it received to the federated users it creates. 
 
 So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a policy to the IAM user that ends up creating federated users.  This policy should give that user permission to fetch objects from your bucket (just like you gave this permission to the DCC account at the beginning).  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached, and that's what will be demonstrated going forwards.  That group policy would look something like this:
-
 ```
 {
     "Version": "2012-10-17",
     "Statement": [
         {
+            "Sid": "yourbucket-access",
             "Effect": "Allow",
-            "Action": "sts:GetFederationToken",
-            "Resource": "*"
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": "arn:aws:s3:::yourbucket/*"
         }
     ]
 }
@@ -62,7 +64,24 @@ Here's how to create that group policy:
 
 The Amazon Resource Name (ARN) of the policy (in my test case it's arn:aws:iam::167194893449:policy/myGetFederationToken) will need to be noted down for later use. 
 
-Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  Below is an example of creating a federated user in the AWS SDK for Python client (boto3). The IAM user (on the destination account) must use their own credentials when running the code:
+Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  
+
+In boto3 - the AWS SDK for Python - federated users are created when an IAM user (using his own credentials) makes a call to a method named ``get_federation_token``, which you'll see in action momentarily. Before an IAM user can make such a call, however, the IAM user will need to be specifically granted that privilege.  The destination account will need to attach another custom group policy called myGetFederationTokan with the following contents:
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "sts:GetFederationToken",
+            "Resource": "*"
+        }
+    ]
+}
+```
+
+Below is an example of creating a federated user in the AWS SDK for Python client (boto3). The IAM user (on the destination account) must use their own credentials when running the code. Don't attempt run copy and run the code just yet if you are following along interactively, as it will fail for a reason I'll explain in a moment:
 
 ```python
 >>> import boto3

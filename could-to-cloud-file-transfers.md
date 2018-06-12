@@ -114,9 +114,9 @@ But this doesn't work just yet, unless the IAM user running the code has the per
     ]
 }
 ```
+Now, the call to download the policy will work. In the DCC production workflow, however, the policy supplied in the call to ``get_federation_token`` should be extended locally after it is downloaded in order to include the statement that will give the new federated user the additional access to put a file at a specific location in a DCC S3 bucket. At present, the federated user only has access to get an object out of the source S3 bucket. This could simply be a matter of manipulating the policy document hash directly, i.e. by appending the statements from another policy or a dynamically generated policy statement.   
 
 See the nice boto3 documentation for more details on the  [[get_federation_token|https://boto3.readthedocs.io/en/latest/reference/services/sts.html?highlight=getfederationtoken#STS.Client.get_federation_token]] method call. 
-
 See [[here|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for AWS documentation regarding S3 to S3 file transfers between AWS accounts. 
 
 ## GCP to S3

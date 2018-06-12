@@ -60,7 +60,7 @@ Here's how to create that group policy:
 3.  Select "Custom Policy"
 4.  Click on "Select"
 5.  Copy and paste in the above policy.
-6.  Give it a meaningful name (in my test case, I called it submitterBuckets).   
+6.  Give it a meaningful name (in my test case, i.e. call it submitterBuckets).   
 
 Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  
 

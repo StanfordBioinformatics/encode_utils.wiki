@@ -91,7 +91,7 @@ The creates a federated user, but since a policy wasn't sent in the request, tha
 >>> res = client.get_federation_token(Policy=policy)  
 ```
 
-But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetPolicy`` on the specified policy (resource).  To fix this, attach the following policy to your group and name it, say, myGetPolicy:
+But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetPolicy`` on the specified policy (resource).  To fix this, attach the following policy to your group and name it, say, myGetPolicy, to allow all users in the group to perform this action on all policies in the account:
 
 ```
 {

@@ -84,14 +84,14 @@ The DCC will need to create this as a custom policy that can be attached later t
 The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the myGetFederationToken policy in the API call - the policy that was previously created on the destination account. Here's the updated code:
 
 ```python
->>> iam = boto3.client("iam")
->>> policy = iam.get_policy(PolicyArn="arn:aws:iam::167194893449:policy/myGetFederationToken")
 >>> import boto3
+>>> iam = boto3.client('iam')
+>>> policy = iam.Policy("arn:aws:iam::167194893449:policy/myGetFederationToken")
 >>> client = boto3.client('sts') #sts means Storage Token Service
 >>> res = client.get_federation_token(Policy=policy)  
 ```
 
-But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetPolicy`` on the specified policy (resource).  To fix this, attach the following policy to your group and name it, say, myGetPolicy, to allow all users in the group to perform this action on all policies in the account:
+But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetGroupPolicy`` on the specified policy (resource).  To fix this, attach the following policy to your group and name it, say, myGetGroupPolicy, to allow all users in the group to perform this action on all policies in the account:
 
 ```
 {
@@ -101,7 +101,7 @@ But this doesn't work just yet, unless the IAM user running the code has the per
             "Sid": "my-get-policy",
             "Effect": "Allow",
             "Action": [
-                "iam:GetPolicy"
+                "iam:GetGroupPolicy"
             ],
             "Resource": "*"
         }

@@ -98,7 +98,7 @@ But this doesn't work just yet, unless the IAM user running the code has the per
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "object",
+            "Sid": "my-get-policy",
             "Effect": "Allow",
             "Action": [
                 "iam:GetPolicy"

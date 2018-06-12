@@ -59,7 +59,7 @@ Her's how to create that group policy:
 4.  Click on "Select"
 5.  Copy and paste in the above policy. 
 
-The Amazon Resource Name (ARN) of the policy (in my case it's arn:aws:iam::167194893449:policy/myGetFederationToken) will need to be noted down for later use. 
+The Amazon Resource Name (ARN) of the policy (in my test case it's arn:aws:iam::167194893449:policy/myGetFederationToken) will need to be noted down for later use. 
 
 The DCC will need to create this as a custom policy that can be attached later to the group of interest. Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  Below is an example of creating a federated user in the AWS SDK for Python client (boto3). The IAM user (on the destination account) must use their own credentials when running the code:
 

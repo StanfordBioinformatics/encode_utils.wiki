@@ -8,7 +8,7 @@ Here I describe how to transfer files from one S3 bucket to another, where each 
 
 The goal is to get files from your S3 bucket to the DCC's S3 bucket. When a new file object is created on the ENCODE Portal (which initially just contains the metadata and not the file itself), the resulting JSON object that is created contains AWS credentials for an AWS federated user.  Think of an AWS federated user as a normal AWS IAM user that is only in existence for a specified amount of time - anywhere from 15 minutes to 36 hours, where the default is 12 hours.   
 
-Your bucket - the source bucket - will need to have a bucket policy that grants the DCC AWS account (the destination account) GET privileges on your objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account, which for the ENCODE DCC is 618537831167.
+Your bucket - the source bucket - will need to have a bucket policy that grants the DCC AWS account (the destination account) the GetObject privilege on your bucket objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account, which for the ENCODE DCC is 618537831167.
 
 The bucket policy to add to the source bucket looks like this:
 

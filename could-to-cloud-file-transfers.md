@@ -27,7 +27,7 @@ The bucket policy to add to the source bucket looks like this:
 ```
 Replace the example bucket name (sourcebucket) with your bucket's name. You don't really need to include the "s3:ListBucket" action, but I've included here to make it easy for testing to ensure that a user from the destination bucket can access your bucket with a command such as ``aws s3 ls s3://sourcebucket``.  Once you have this confirmation, you can remove that action if you don't need it. 
 
-Before a user of the of the destination account can access your bucket, however, a root user of the account you authorized (618537831167) must delegate its new powers to one or more IAM users.  IAM user privileges must be explicitly delegated from the root account. To delegate this authority to individual an IAM user, a root account can attach a user policy to the IAM user.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that they the IAM users are all in the same group, to which a single group policy can be attached.   
+Before a user of the of the destination account can access your bucket, however, a root user of the account that you just authorized must delegate its new powers to one or more IAM users.  IAM user privileges must be explicitly delegated from the root account. To delegate this authority to individual an IAM user, a root account can attach a user policy to the IAM user.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that they the IAM users are all in the same group, to which a single group policy can be attached.   
 
  
 See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 

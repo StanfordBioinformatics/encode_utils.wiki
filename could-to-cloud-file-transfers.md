@@ -62,6 +62,8 @@ Here's how to create that group policy:
 5.  Copy and paste in the above policy.
 6.  Give it a meaningful name (in my test case, i.e. call it submitterBuckets).   
 
+This policy can be updated as needed when more submitter buckets need to be added. 
+
 Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  
 
 In boto3 - the AWS SDK for Python - federated users are created when an IAM user (using its own credentials) makes a call to a method named ``get_federation_token``, which you'll see in action momentarily. Before an IAM user can make such a call, however, the IAM user will need to be specifically granted that privilege.  The destination account will need to attach another custom group policy to the fed-makers group, call it myGetFederationToken, with the following contents:
@@ -115,7 +117,7 @@ The creates a federated user, but since a policy wasn't sent in the request, tha
 >>> res = client.get_federation_token(Policy=json.dumps(policy_doc))  
 ```
 
-But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetGroupPolicy`` on the specified policy (resource).  To fix this, attach the following policy to the fed-makers group and name it, say, myGetGroupPolicy, to allow all users in the group to perform this action on all policies in the account:
+But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetGroupPolicy`` on the specified policy (the resource in this instance).  To fix this, attach the following policy to the fed-makers group and name it myGetGroupPolicy, to allow all users in the group to perform this action on all policies in the account:
 
 ```
 {
@@ -132,7 +134,7 @@ But this doesn't work just yet, unless the IAM user running the code has the per
     ]
 }
 ```
-Now, the call to download the policy will work. In the DCC production workflow, however, the policy supplied in the call to ``get_federation_token`` should be extended locally after it is downloaded in order to include the statement that will give the new federated user the additional access to put a file at a specific location in a DCC S3 bucket. At present, the federated user only has access to get an object out of the source S3 bucket. This could simply be a matter of manipulating the policy document hash directly, i.e. by appending the statements from another policy or a dynamically generated policy statement.   
+Now, the call to download the policy will work. In the DCC production workflow, however, the policy supplied in the call to ``get_federation_token`` should be extended (i.e. locally after it is downloaded) in order to include the statement that will give the new federated user the additional access to put a file at a specific location in a DCC S3 bucket. At present, the federated user only has access to get an object from the source S3 bucket. This could simply be a matter of manipulating the policy document hash directly after its been locally downloaded, i.e. by appending the statements from another policy (maybe a dynamically generated policy statement).   
 
 See the nice boto3 documentation for more details on the  [[get_federation_token|https://boto3.readthedocs.io/en/latest/reference/services/sts.html?highlight=getfederationtoken#STS.Client.get_federation_token]] method call. 
 See [[here|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for AWS documentation regarding S3 to S3 file transfers between AWS accounts. 

@@ -37,7 +37,7 @@ You may be wondering, why give access to the DCC account rather than a particula
  
 Before a user of the of the DCC account can access your bucket, however, an admin user of that account must delegate its new powers to one or more of its non-admin IAM users - specifically, the IAM user(s) that is responsible for creating the federated users.  Then, that IAM user can delegate that same authority it received to the federated users it creates. 
 
-So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a policy to the IAM user that ends up creating federated users.  This policy should gives that user permission to fetch objects from your bucket.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached, and that's what will be demonstrated going forwards.  That group policy would look something like this:
+So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a policy to the IAM user that ends up creating federated users.  This policy should give that user permission to fetch objects from your bucket (just like you gave this permission to the DCC account at the beginning).  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached, and that's what will be demonstrated going forwards.  That group policy would look something like this:
 
 ```
 {

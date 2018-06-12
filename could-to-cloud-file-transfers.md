@@ -37,23 +37,27 @@ You may be wondering, why give access to the DCC account rather than a particula
  
 Before a user of the of the DCC account can access your bucket, however, an admin user of that account must delegate its new powers to one or more of its non-admin IAM users - specifically, the IAM user(s) that is responsible for creating the federated users.  Then, that IAM user can delegate that same authority it received to the federated user it creates. 
 
-So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a user policy to the IAM user that ends up creating federated users.  This policy should gives that user permission to fetch objects from your bucket.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached.  That user/group policy would look something like this:
+So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a policy to the IAM user that ends up creating federated users.  This policy should gives that user permission to fetch objects from your bucket.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached, and that's what will be demonstrated going forwards.  That group policy would look something like this:
 
 ```
 {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "my-get-federation-token",
             "Effect": "Allow",
-            "Action": [
-                "s3:GetObject",
-            ],
-            "Resource": "arn:aws:s3:::changseq/somebucket/*"
+            "Action": "sts:GetFederationToken",
+            "Resource": "*"
         }
     ]
 }
 ```
+
+Her's how to create that group policy:
+1.  In the AWS Console, navigate to your group of interest
+2.  Click on the "Create Group Policy" blue button 
+3.  Select "Custom Policy"
+4.  Click on "Select"
+5.  Copy and paste in the above policy. 
 
 When I performed this exercise, I named the policy myGetFederationToken. The Amazon Resource Name (ARN) of the policy (in my case it's arn:aws:iam::167194893449:policy/myGetFederationToken) will need to be noted down for later use. 
 

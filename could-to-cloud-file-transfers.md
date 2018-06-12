@@ -25,7 +25,7 @@ The bucket policy to add to the source bucket looks like this:
     ]
 }
 ```
-Replace the example bucket name (sourcebucket) with your bucket's name. You don't really need to include the "s3:ListBucket" action, but I've included here to make it easy for testing to ensure that a user from the destination bucket can access your bucket with a command such as ``aws s3 ls s3://sourcebucket``
+Replace the example bucket name (sourcebucket) with your bucket's name. You don't really need to include the "s3:ListBucket" action, but I've included here to make it easy for testing to ensure that a user from the destination bucket can access your bucket with a command such as ``aws s3 ls s3://sourcebucket``.  Once you have this confirmation, you can remove that action if you don't need it. 
 . 
 See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
 

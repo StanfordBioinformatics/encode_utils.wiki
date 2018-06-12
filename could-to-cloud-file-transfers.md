@@ -88,11 +88,13 @@ Now, when an IAM user from that group needs to make a federated user, it must al
 The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the myGetFederationToken policy in the API call. Here's the updated code:
 
 ```python
+>>> import json
 >>> import boto3
 >>> iam = boto3.client('iam')
->>> policy = iam.Policy("arn:aws:iam::167194893449:policy/myGetFederationToken")
+>>> policy = iam.get_group_policy(GroupName="yourGroupName", PolicyName="myGetFederationToken")
+>>> policy_doc = policy["PolicyDocument"]
 >>> client = boto3.client('sts') #sts means Storage Token Service
->>> res = client.get_federation_token(Policy=policy)  
+>>> res = client.get_federation_token(Policy=json.dumps(policy_doc))  
 ```
 
 But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetGroupPolicy`` on the specified policy (resource).  To fix this, attach the following policy to your group and name it, say, myGetGroupPolicy, to allow all users in the group to perform this action on all policies in the account:

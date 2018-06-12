@@ -85,7 +85,7 @@ Now, when an IAM user from that group needs to make a federated user, it must al
 }
 ```
 
-The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the myGetFederationToken policy in the API call - the policy that was previously created on the destination account. Here's the updated code:
+The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the myGetFederationToken policy in the API call. Here's the updated code:
 
 ```python
 >>> import boto3

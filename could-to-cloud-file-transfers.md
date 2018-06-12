@@ -1,9 +1,14 @@
 # Index
+
 1. [S3 to S3](#s3-to-s3)
 2. [GCP to S3](#gcp-to-s3)
 
 ## S3 to S3
-The source bucket needs to have a bucket policy that grants the destination AWS account GET privileges on source objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account, which for the ENCODE DCC is 618537831167.
+Here I describe how to transfer files from one S3 bucket to another, where each bucket is in a different AWS account. Although I will discuss how this is done when submitting files to the S3 buckets that belong to the ENCODE DCC team, generalizations can be taken away for other use cases.
+
+The goal is to get files from your S3 bucket to the DCC's S3 bucket. When a new file object is created on the ENCODE Portal (which initially just contains the metadata and not the file itself), the resulting JSON object that is created contains AWS credentials for an AWS federated user.  Think of an AWS federated user as a normal AWS IAM user that is only in existence for a specified amount of time - anywhere from 15 minutes to 36 hours, where the default is 12 hours.   
+
+Your bucket - the source bucket - will need to have a bucket policy that grants the DCC AWS account (the destination account) GET privileges on your objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account, which for the ENCODE DCC is 618537831167.
 
 The bucket policy to add to the source bucket looks like this:
 
@@ -25,8 +30,11 @@ The bucket policy to add to the source bucket looks like this:
     ]
 }
 ```
-Replace the example bucket name (sourcebucket) with your bucket's name. You don't really need to include the "s3:ListBucket" action, but I've included here to make it easy for testing to ensure that a user from the destination bucket can access your bucket with a command such as ``aws s3 ls s3://sourcebucket``.  Once you have this confirmation, you can remove that action if you don't need it. 
 
+Replace the example bucket name (sourcebucket) with your bucket's name. You don't really need to include the "s3:ListBucket" action, but I've included here to make it easy for testing to ensure that a user from the destination bucket can access your bucket with a command such as ``aws s3 ls s3://sourcebucket``.  Once you have this confirmation, you can remove that action if you don't need it.
+
+You may be wondering, why give access to the DCC account rather than a particular user?  More restricted access is recommended when that gets the job done. However, since we are working with federated users that are created on the fly by the DCC, it's not as straightforward to give access to new individual users in our bucket policy each time we need to upload a file from our bucket.  That would require frequent updates to the policy, and soon enough, it would grow quite large and contain permissions for lots of expired federated users. The simplest approach is to give the DCC Account access to our bucket, and then leave it up to the DCC account admins to delegate that account authority to their federated users that are dynamically created when needed.
+ 
 Before a user of the of the destination account can access your bucket, however, a root user of the account that you just authorized must delegate its new powers to one or more of its IAM users.  IAM user privileges must be explicitly delegated from the root account. To delegate this authority to an individual an IAM user, a root account can attach a user policy to the IAM user.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached. See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
 
 ## GCP to S3

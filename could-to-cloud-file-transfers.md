@@ -60,7 +60,7 @@ Here's how to create that group policy:
 3.  Select "Custom Policy"
 4.  Click on "Select"
 5.  Copy and paste in the above policy.
-6.  Give it a meaningful name (in my test case, I called it myGetFederationToken).   
+6.  Give it a meaningful name (in my test case, I called it submitterBuckets).   
 
 Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  
 
@@ -103,13 +103,13 @@ Below is an example of creating a federated user boto3. The IAM user (on the des
 }
 ```
 
-The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the myGetFederationToken policy in the API call. Here's the updated code:
+The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the submitterBuckets policy in the API call. Here's the updated code:
 
 ```python
 >>> import json
 >>> import boto3
 >>> iam = boto3.client('iam')
->>> policy = iam.get_group_policy(GroupName="yourGroupName", PolicyName="myGetFederationToken")
+>>> policy = iam.get_group_policy(GroupName="yourGroupName", PolicyName="submitterBuckets")
 >>> policy_doc = policy["PolicyDocument"]
 >>> client = boto3.client('sts') #sts means Storage Token Service
 >>> res = client.get_federation_token(Policy=json.dumps(policy_doc))  

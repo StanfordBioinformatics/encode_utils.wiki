@@ -35,7 +35,27 @@ Replace the example bucket name (sourcebucket) with your bucket's name. You don'
 
 You may be wondering, why give access to the DCC account rather than a particular user?  More restricted access is recommended when that gets the job done. However, since we are working with federated users that are created on the fly by the DCC, it's not as straightforward to give access to new individual users in our bucket policy each time we need to upload a file from our bucket.  That would require frequent updates to the policy, and soon enough, it would grow quite large and contain permissions for lots of expired federated users. The simplest approach is to give the DCC Account access to our bucket, and then leave it up to the DCC account admins to delegate that account authority to their federated users that are dynamically created when needed.
  
-Before a user of the of the destination account can access your bucket, however, a root user of the account that you just authorized must delegate its new powers to one or more of its IAM users.  IAM user privileges must be explicitly delegated from the root account. To delegate this authority to an individual an IAM user, a root account can attach a user policy to the IAM user.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached. See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
+Before a user of the of the DCC account can access your bucket, however, an admin user of that account must delegate its new powers to one or more of its non-admin IAM users - specifically, the IAM user(s) that is responsible for creating the federated users.  Then, that IAM user can delegate that same authority it received to the federated user it creates. 
+
+So, how to delegate permissions from account to IAM to federated user?  First, a DCC admin IAM user needs to attach a user policy to the IAM user that ends up creating federated users.  This policy should gives that user permission to fetch objects from your bucket.  However, if multiple IAM users should be delegated the same authority, then it's best to make sure that the IAM users are all in the same group, to which a single group policy can be attached.  That user/group policy would look something like this:
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "some-name",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+            ],
+            "Resource": "arn:aws:s3:::changseq/somebucket/*"
+        }
+    ]
+}
+```
+
+See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
 
 ## GCP to S3
 

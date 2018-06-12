@@ -115,8 +115,9 @@ But this doesn't work just yet, unless the IAM user running the code has the per
 }
 ```
 
-See the nice [[get_federation_token|https://boto3.readthedocs.io/en/latest/reference/services/sts.html?highlight=getfederationtoken#STS.Client.get_federation_token]] API documentation for details on this method call. 
-See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
+See the nice boto3 documentation for more details on the  [[get_federation_token|https://boto3.readthedocs.io/en/latest/reference/services/sts.html?highlight=getfederationtoken#STS.Client.get_federation_token]] method call. 
+
+See [[here|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for AWS documentation regarding S3 to S3 file transfers between AWS accounts. 
 
 ## GCP to S3
 

@@ -3,7 +3,7 @@
 2. [GCP to S3](#gcp-to-s3)
 
 ## S3 to S3
-The source bucket needs to have a bucket policy that grants the destination AWS account GET privileges on source objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account.
+The source bucket needs to have a bucket policy that grants the destination AWS account GET privileges on source objects. The bucket policy will need to know the 12-digit AWS account ID of the destination account, which for the ENCODE DCC is 618537831167.
 
 The bucket policy to add to the source bucket looks like this:
 
@@ -15,8 +15,8 @@ The bucket policy to add to the source bucket looks like this:
         {
             "Sid": "DelegateS3Access",
             "Effect": "Allow",
-            "Principal": {"AWS": "222222222222"},
-            "Action": ["s3:ListBucket","s3:GetObject"],
+            "Principal": {"AWS": "618537831167"},
+            "Action": ["s3:GetObject"],
             "Resource": [
                 "arn:aws:s3:::sourcebucket/*",
                 "arn:aws:s3:::sourcebucket"

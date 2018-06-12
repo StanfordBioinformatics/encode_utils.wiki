@@ -60,9 +60,7 @@ Here's how to create that group policy:
 3.  Select "Custom Policy"
 4.  Click on "Select"
 5.  Copy and paste in the above policy.
-6.  Give it a meaningful name (in my test case, I called it myGetFederationToken).  
-
-The Amazon Resource Name (ARN) of the policy (in my test case it's arn:aws:iam::167194893449:policy/myGetFederationToken) will need to be noted down for later use. 
+6.  Give it a meaningful name (in my test case, I called it myGetFederationToken).   
 
 Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  
 

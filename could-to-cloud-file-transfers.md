@@ -55,6 +55,23 @@ So, how to delegate permissions from account to IAM to federated user?  First, a
 }
 ```
 
+The DCC will need to create this as a custom policy that can be attached later to the group of interest. Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the temporary user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  Below is an example of creating a federated user in the AWS SDK for Python client (boto3):
+
+```python
+>>> import boto3
+>>> client = boto3.client('sts') #sts means Storage Token Service
+>>> res = client.get_federation_token() 
+
+# res is a dict. with keys ['Credentials', 'FederatedUser', 'PackedPolicySize', 'ResponseMetadata'] 
+print(res["Credentials"])
+>>> print(json.dumps((res["Credentials"]), indent=4))
+{
+    "AccessKeyId": "ASIAIBWNZWOEWFGNAMCA",
+    "SecretAccessKey": "SvVxHATTlUuixrTBDlSh0GIZaYOzyQjD59L9i+g4",
+    "SessionToken": "FQoDYXdzEEwaDHFjEFZoUUL/IVGUxSLVAZ4lkKdfYMfc9Nv6WzpmCf2y4yqI0ZK2FNelcXFdY9gfIDulR76uopRXp6kj/2I1lhMUhAuHA69metlUI/1EM01UkPZ1Aw1VryQ2ZMmlzKuBKLOxpJXMUBwp92fowB4CxvdkmV9jhOqqPL004YW9CDFbFkZ3qFM02bkfmThZz7esyhwpF3/RAYmZE2QauIntwiddK7057flApveiUQJTifiqswYEmikjQH788uaO2Jef9wziC2uMemFB8IU6ft4msm8iKIERuWiw5u9vJhzDLvFMfGnSqyitqoDZBQ==",
+    "Expiration": "2018-06-13 06:47:09+00:00"
+}
+```
 See this [[AWS documentation|https://aws.amazon.com/premiumsupport/knowledge-center/account-transfer-s3/]] for more details. 
 
 ## GCP to S3

@@ -81,7 +81,7 @@ In boto3 - the AWS SDK for Python - federated users are created when an IAM user
 }
 ```
 
-Below is an example of creating a federated user in the AWS SDK for Python client (boto3). The IAM user (on the destination account) must use their own credentials when running the code.
+Below is an example of creating a federated user boto3. The IAM user (on the destination account) must use their own credentials when running the code.
 
 ```python
 >>> import boto3

@@ -44,7 +44,7 @@ So, how to delegate permissions from account to IAM to federated user?  First, a
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "some-name",
+            "Sid": "my-get-federation-token",
             "Effect": "Allow",
             "Action": [
                 "s3:GetObject",
@@ -55,7 +55,9 @@ So, how to delegate permissions from account to IAM to federated user?  First, a
 }
 ```
 
-The DCC will need to create this as a custom policy that can be attached later to the group of interest. Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the temporary user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  Below is an example of creating a federated user in the AWS SDK for Python client (boto3). The IAM user must use their own credentials when running the code:
+When I performed this exercise, I named the policy myGetFederationToken. The Amazon Resource Name (ARN) of the policy (in my case it's arn:aws:iam::167194893449:policy/myGetFederationToken) will need to be noted down for later use. 
+
+The DCC will need to create this as a custom policy that can be attached later to the group of interest. Now, when an IAM user from that group needs to make a federated user, it must also pass the same policy in the API call to grant the federated user this privilege - otherwise it won't be able to do anything.  Federated users can only have a subset of the powers of the IAM user making the call.  Below is an example of creating a federated user in the AWS SDK for Python client (boto3). The IAM user (on the destination account) must use their own credentials when running the code:
 
 ```python
 >>> import boto3
@@ -76,6 +78,34 @@ The DCC will need to create this as a custom policy that can be attached later t
 {
     "FederatedUserId": "167194893449:test-fed",
     "Arn": "arn:aws:sts::167194893449:federated-user/test-fed"
+}
+```
+
+The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the myGetFederationToken policy in the API call - the policy that was previously created on the destination account. Here's the updated code:
+
+```python
+>>> iam = boto3.client("iam")
+>>> policy = iam.get_policy(PolicyArn="arn:aws:iam::167194893449:policy/myGetFederationToken")
+>>> import boto3
+>>> client = boto3.client('sts') #sts means Storage Token Service
+>>> res = client.get_federation_token(Policy=policy)  
+```
+
+But this doesn't work just yet, unless the IAM user running the code has the permission to perform the action called ``iam:GetPolicy`` on the specified policy (resource).  To fix this, attach the following policy to your group and name it, say, myGetPolicy:
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "object",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetPolicy"
+            ],
+            "Resource": "*"
+        }
+    ]
 }
 ```
 

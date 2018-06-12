@@ -144,7 +144,7 @@ See [[here|https://aws.amazon.com/premiumsupport/knowledge-center/account-transf
 You must have gsutil installed and configured with your credentials. If your environment is configured with credentials for both your AWS user account and your GCP user account, then you can use gsutil to copy a file from GCP to S3.  The command will be of the form:
 ```
 gsutil cp gs://gsbucket/myobj s3:://s3bucket
-
+```
 However, this does not yet work when working with the credentials of an AWS federated user. That is because temporary credentials form AWS rely on the use of a 3rd configuration setting called AWS_SESSION_TOKEN, and gsutil has not been made aware of that.  I created a [[ticket|https://github.com/GoogleCloudPlatform/gsutil/issues/535]] in the gsutil GitHub repository on June 11, 2018 to address this.   
 
 ### Tips on configuring gsutil

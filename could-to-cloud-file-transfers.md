@@ -105,7 +105,7 @@ Below is an example of creating a federated user boto3. The IAM user (on the des
 }
 ```
 
-The creates a federated user, but since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the submitterBuckets policy in the API call. Here's the updated code:
+The creates a federated user, whose existence will only last 12 hours - the default time limit since the `DurationSeconds` parameter wasn't specified.  But since a policy wasn't sent in the request, that temporary user can't do anything useful. The IAM user needs to pass in the submitterBuckets policy in the API call. Here's the updated code:
 
 ```python
 >>> import json

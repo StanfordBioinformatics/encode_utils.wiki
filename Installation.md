@@ -23,7 +23,7 @@ pip3 install --user $release
 The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right?
 
 #### virtualenv with pip3 
-Make sure to have the [[virtualenv|https://virtualenv.pypa.io/en/stable/userguide/]] Python package, and then
+Make sure to have the [[virtualenv|https://virtualenv.pypa.io/en/stable/userguide/]] Python package already installed, and then
 run the following commands (where *eu* is the name of the output directory to contain the virtual environment):
 ```
 virtualenv eu

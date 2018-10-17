@@ -1,9 +1,10 @@
 ## Dependencies 
 Python 3.3 or greater with the following packages installed:
 1. awscli
-2. jsonschema
-3. requests
-4. urllib3
+1. inflection
+1. jsonschema
+1. requests
+1. urllib3
 
 
 ## Installation

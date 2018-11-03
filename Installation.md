@@ -1,6 +1,7 @@
 ## Dependencies 
 Python 3.3 or greater with the following packages installed:
 1. awscli
+1. google-api-python-client
 1. inflection
 1. jsonschema
 1. requests

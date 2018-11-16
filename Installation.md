@@ -9,18 +9,16 @@ Python 3.3 or greater with the following packages installed:
 
 
 ## Installation
-Copy the link of the zip or tarball of the [[latest release|https://github.com/StanfordBioinformatics/encode_utils/releases]]. Let's store this in a variable for the purpose of this documentation and call it `$release`.
 
-Use one of the pip3 methods below. Alternatively, you can follow the instructions for a manual installation if that is preferred, i.e. if you want to use this through an [[environment module|https://modules.readthedocs.io/en/stable/index.html]].
 ### pip3
 
 #### Central installation
 ```
-pip3 install $release
+pip3 install encode-utils
 ```
 #### User installation
 ```
-pip3 install --user $release
+pip3 install --user encode-utils
 ```
 The latter way is useful if you are worried about overwriting any scripts that other packages already installed in your Python installation - You knew that pip would do this, without warning you, right?
 
@@ -30,19 +28,23 @@ run the following commands (where *eu* is the name of the output directory to co
 ```
 virtualenv eu
 source eu/bin/activate
-pip3 install $release
+pip3 install encode-utils
 ```
-
 This is the most secure of the outlined methods for isolating your Python environment for use with this package (and any given package for that matter).
 
 #### Upgrade
 ```
-pip3 install -U $release
+pip3 install -U encode-utils
+```
+
+#### Installing the master branch
+```
+pip3 install https://github.com/StanfordBioinformatics/encode_utils/archive/master.zip
 ```
 
 ### Manual Install
 1. Create a folder called encode_utils in a location where you will store releases of this tool.
-2. Download the latest release into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
+2. Download the latest release (or clone master) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
 
 #### Setup
 You'll need to update your PATH and PYTHONPATH environment variables. First, create the following variable to make the following steps easier: 

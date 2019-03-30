@@ -45,9 +45,7 @@ So, how to delegate permissions from account to IAM to federated user?  First, a
         {
             "Sid": "yourbucket-access",
             "Effect": "Allow",
-            "Action": [
-                "s3:GetObject"
-            ],
+            "Action": "s3:GetObject",
             "Resource": "arn:aws:s3:::yourbucket/*"
         }
     ]

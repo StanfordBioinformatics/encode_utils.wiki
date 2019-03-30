@@ -126,9 +126,7 @@ But this doesn't work just yet, unless the IAM user running the code has the per
         {
             "Sid": "my-get-policy",
             "Effect": "Allow",
-            "Action": [
-                "iam:GetGroupPolicy"
-            ],
+            "Action": "iam:GetGroupPolicy",
             "Resource": "*"
         }
     ]

@@ -84,11 +84,11 @@ Below is an example of creating a federated user using boto3. The IAM user (on t
 ```python
 >>> import boto3
 >>> sts = boto3.client('sts') #sts means Session Token Service
->>> res = sts.get_federation_token(Name="test-fed") 
->>> print(list(res.keys()))
+>>> fed = sts.get_federation_token(Name="test-fed") 
+>>> print(list(fed.keys()))
 ['Credentials', 'FederatedUser', 'PackedPolicySize']
  
->>> print(json.dumps((res["Credentials"]), indent=4))
+>>> print(json.dumps((fed["Credentials"]), indent=4))
 {
     "AccessKeyId": "ASIAIBWNZWOEWFGNAMCA",
     "SecretAccessKey": "SvVxHATTlUuixrTBDlSh0GIZaYOzyQjD59L9i+g4",
@@ -96,7 +96,7 @@ Below is an example of creating a federated user using boto3. The IAM user (on t
     "Expiration": "2018-06-13 06:47:09+00:00"
 }
 
->>> print(json.dumps((res["FederatedUser"]), indent=4))
+>>> print(json.dumps((fed["FederatedUser"]), indent=4))
 {
     "FederatedUserId": "167194893449:test-fed",
     "Arn": "arn:aws:sts::167194893449:federated-user/test-fed"

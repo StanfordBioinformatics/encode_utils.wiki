@@ -85,8 +85,8 @@ Below is an example of creating a federated user using boto3. The IAM user (on t
 
 ```python
 >>> import boto3
->>> client = boto3.client('sts') #sts means Session Token Service
->>> res = client.get_federation_token(Name="test-fed") 
+>>> sts = boto3.client('sts') #sts means Session Token Service
+>>> res = sts.get_federation_token(Name="test-fed") 
 >>> print(list(res.keys()))
 ['Credentials', 'FederatedUser', 'PackedPolicySize']
  

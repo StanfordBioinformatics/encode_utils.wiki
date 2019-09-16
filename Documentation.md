@@ -14,4 +14,4 @@ Here are the steps to building the documentation locally.  First, ensure you hav
   4. Open the local documentation in your browser and verify that everything looks like it's showing as expected: 
      ``open _build/html/index.html``.
 
-Note that even when there aren't any documentation build errors locally, there can still be some on RTD. 
+Note that even when there aren't any documentation build errors locally, there can still be some on RTD. When things don't look expectedly, gloss through the build docs on RTD to try and identify any issues encountered. 

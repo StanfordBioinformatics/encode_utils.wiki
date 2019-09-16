@@ -9,7 +9,7 @@ Here are the steps to building the documentation locally.  First, ensure you hav
      ``cd encode_utils/docs``
   2. Remove the existing build directory, if there is one:
      ``rm -rf _build``
-  3. Build the documentation with ``make html`` as noted in the (quick-start guide)[https://www.sphinx-doc.org/en/master/usage/installation.html]. 
+  3. Build the documentation with ``make html`` as noted in the [quick-start guide](https://www.sphinx-doc.org/en/master/usage/installation.html). 
   4. Notice any error or warning messages in the build output, if any, and take necessary action to fix them. 
   4. Open the local documentation in your browser and verify that everything looks like it's showing as expected: 
      ``open _build/html/index.html``.

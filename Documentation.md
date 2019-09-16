@@ -1,4 +1,4 @@
-Documentation is available on ReadTheDocs.  Each time a commit is made here, the documentation gets rebuilt. The following information is for collaborators of this project. 
+Documentation is available on (ReadTheDocs)[http://encode-utils.readthedocs.io/].  Each time a commit is made here, the documentation gets rebuilt. The following information is for collaborators of this project. 
 
 ## Building documentation locally
 This is useful for testing out the documentation build locally, i.e. before making a new project release. Before attempting to troubleshoot build issues on RTD, you need to ensure that everything looks right locally first since debugging on RTD can be a little tricky at times. 

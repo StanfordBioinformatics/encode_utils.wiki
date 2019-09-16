@@ -3,7 +3,7 @@ Documentation is available on [ReadTheDocs](http://encode-utils.readthedocs.io/)
 ## Building documentation locally
 This is useful for testing out the documentation build locally, i.e. before making a new project release. Before attempting to troubleshoot build issues on RTD, you need to ensure that everything looks right locally first since debugging on RTD can be a little tricky at times. 
 
-Here are the steps to building the documentation locally.  First, ensure you have installed the PyPY projects *sphinx* and *sphinx-argparse*.
+Here are the steps to building the documentation locally.  First, ensure you have installed the PyPI projects *sphinx* and *sphinx-argparse*.
 
   1. In a local project clone, navigate to the docs directory:
      ``cd encode_utils/docs``

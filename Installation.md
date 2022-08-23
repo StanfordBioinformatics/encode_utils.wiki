@@ -39,17 +39,17 @@ pip3 install -U encode-utils
 
 #### Installing the master branch
 ```
-pip3 install https://github.com/IGVF-DACC/igvf_utils/archive/master.zip
+pip3 install https://github.com/StanfordBioinformatics/encode_utils/archive/master.zip
 ```
 
 ### Manual Install
-1. Create a folder called igvf_utils in a location where you will store releases of this tool.
-2. Download the latest release (or clone master) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/igvf_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
+1. Create a folder called encode_utils in a location where you will store releases of this tool.
+2. Download the latest release (or clone master) into this new folder, and unpack the tarball or zip file. For example, if the release is tagged as 1.0.0, you should now have the folder path `/prefix-path/encode_utils-1.0.0`, where `prefix-path` is folder path you chose to contain the release. 
 
 #### Setup
 You'll need to update your PATH and PYTHONPATH environment variables. First, create the following variable to make the following steps easier: 
 ```
-EU_RELEASE=/prefix-path/igvf_utils-1.0.0
+EU_RELEASE=/prefix-path/encode_utils-1.0.0
 
 ```
 
@@ -66,3 +66,5 @@ If you use environment modules on your system, you could wrap these commands in 
 
 ## Configuration
 See the [[configuration|configuration]] wiki page. 
+
+
